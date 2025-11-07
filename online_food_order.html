@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zesty Eats - Online Food Ordering</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Custom Styles and Animations */
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #FFFDFB; /* Light creamy background */
+        }
+        
+        /* Smooth Scroll Animation Class */
+        .fade-in-scroll {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+            will-change: opacity, transform;
+        }
+        
+        /* Class applied by JavaScript when element is in view */
+        .scrolled-in {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        /* Custom Hover Animation for Cards */
+        .menu-card {
+            transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+        }
+        .menu-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px -3px rgba(249, 115, 22, 0.2), 0 4px 6px -2px rgba(249, 115, 22, 0.05);
+        }
+
+        /* Hero text animation */
+        @keyframes slideInFromLeft {
+            0% { transform: translateX(-100%); opacity: 0; }
+            100% { transform: translateX(0); opacity: 1; }
+        }
+        
+        .animate-hero-text {
+            animation: slideInFromLeft 1s ease-out forwards;
+        }
+
+    </style>
+</head>
+<body class="text-gray-800">
+
+    <!-- Header & Navigation -->
+    <header class="sticky top-0 z-50 bg-white shadow-md">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8 flex justify-between items-center py-4">
+            <a href="#" class="text-3xl font-extrabold text-orange-600">ZestyEats</a>
+            
+            <!-- Desktop Nav -->
+            <nav class="hidden md:flex space-x-8 font-semibold text-gray-700">
+                <a href="#menu" class="hover:text-orange-600 transition duration-300">Menu</a>
+                <a href="#order" class="hover:text-orange-600 transition duration-300">Order Now</a>
+                <a href="#about" class="hover:text-orange-600 transition duration-300">About</a>
+                <a href="#" class="bg-orange-600 text-white px-4 py-2 rounded-lg shadow-md hover:bg-orange-700 transition duration-300">Sign Up</a>
+            </nav>
+            
+            <!-- Mobile Menu Button -->
+            <button id="mobile-menu-btn" class="md:hidden text-gray-700 p-2 rounded-lg hover:bg-gray-100 transition duration-300">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7" />
+                </svg>
+            </button>
+        </div>
+        
+        <!-- Mobile Menu Dropdown (Initially Hidden) -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white shadow-lg pb-4">
+            <nav class="flex flex-col space-y-2 px-4 font-medium">
+                <a href="#menu" class="py-2 hover:bg-gray-50 rounded-lg transition duration-300">Menu</a>
+                <a href="#order" class="py-2 hover:bg-gray-50 rounded-lg transition duration-300">Order Now</a>
+                <a href="#about" class="py-2 hover:bg-gray-50 rounded-lg transition duration-300">About</a>
+                <a href="#" class="py-2 text-white bg-orange-600 rounded-lg text-center hover:bg-orange-700 transition duration-300">Sign Up</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        
+        <!-- 1. Hero Section -->
+        <section class="bg-orange-50 py-20 sm:py-32">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between">
+                
+                <div class="md:w-1/2 mb-10 md:mb-0">
+                    <h1 class="animate-hero-text text-5xl sm:text-6xl font-extrabold leading-tight text-gray-900 mb-4">
+                        <span class="text-orange-600">Fast, Fresh,</span> Flavorful.
+                    </h1>
+                    <p class="animate-hero-text text-xl text-gray-600 mb-8 delay-100" style="animation-delay: 0.2s;">
+                        Your favorite meals delivered hot and fast to your door. Order now and save 15%!
+                    </p>
+                    <a href="#order" class="animate-hero-text bg-orange-600 text-white text-lg font-semibold px-8 py-4 rounded-xl shadow-lg hover:bg-orange-700 transition duration-300 inline-block delay-200" style="animation-delay: 0.4s;">
+                        Place Your Order Today
+                    </a>
+                </div>
+                
+                <!-- Placeholder Image/Graphic -->
+                <div class="md:w-1/2 flex justify-center fade-in-scroll">
+                    <!-- Placeholder SVG for a stylized burger -->
+                    <svg class="w-64 h-64 sm:w-80 sm:h-80 text-orange-600" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm-2-8c0 1.1-.9 2-2 2s-2-.9-2-2 .9-2 2-2 2 .9 2 2zm8 0c0 1.1-.9 2-2 2s-2-.9-2-2 .9-2 2-2 2 .9 2 2zm-6-3c-1.66 0-3 1.34-3 3h6c0-1.66-1.34-3-3-3z"/>
+                    </svg>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. Menu Section -->
+        <section id="menu" class="py-16 sm:py-24">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+                <h2 class="fade-in-scroll text-4xl font-bold text-center mb-12 text-gray-900">Our Signature Dishes</h2>
+                
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    
+                    <!-- Card 1 -->
+                    <div class="menu-card fade-in-scroll bg-white rounded-xl overflow-hidden shadow-lg p-6 text-center">
+                        <span class="text-6xl mb-4 block" role="img" aria-label="Burger">🍔</span>
+                        <h3 class="text-2xl font-semibold text-gray-900 mb-2">The Classic Burger</h3>
+                        <p class="text-gray-600 mb-4">Juicy patty, melted cheese, fresh lettuce, and our secret sauce.</p>
+                        <span class="text-xl font-bold text-orange-600">52.99</span>
+                    </div>
+
+                    <!-- Card 2 -->
+                    <div class="menu-card fade-in-scroll bg-white rounded-xl overflow-hidden shadow-lg p-6 text-center delay-100" style="transition-delay: 0.1s;">
+                        <span class="text-6xl mb-4 block" role="img" aria-label="Pizza Slice">🍕</span>
+                        <h3 class="text-2xl font-semibold text-gray-900 mb-2">Margherita Perfection</h3>
+                        <p class="text-gray-600 mb-4">Hand-tossed dough, ripe tomatoes, basil, and fresh mozzarella.</p>
+                        <span class="text-xl font-bold text-orange-600">115.50</span>
+                    </div>
+
+                    <!-- Card 3 -->
+                    <div class="menu-card fade-in-scroll bg-white rounded-xl overflow-hidden shadow-lg p-6 text-center delay-200" style="transition-delay: 0.2s;">
+                        <span class="text-6xl mb-4 block" role="img" aria-label="Taco">🌮</span>
+                        <h3 class="text-2xl font-semibold text-gray-900 mb-2">Spicy Chicken Tacos</h3>
+                        <p class="text-gray-600 mb-4">Grilled chicken, pico de gallo, and zesty lime dressing in a soft shell.</p>
+                        <span class="text-xl font-bold text-orange-600">510.00</span>
+                    </div>
+                </div>
+                <div class="text-center mt-12">
+                    <a href="#order" class="text-orange-600 font-semibold text-lg hover:text-orange-800 transition duration-300 underline">View Full Menu &rarr;</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. Order Form Section -->
+        <section id="order" class="bg-gray-100 py-16 sm:py-24">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8 max-w-2xl">
+                <h2 class="fade-in-scroll text-4xl font-bold text-center mb-12 text-gray-900">Easy Online Ordering</h2>
+                
+                <!-- PHP Form Setup -->
+                <!-- The action attribute points to the PHP file that will handle the database interaction. -->
+                <form id="order-form" method="POST" action="handle_order.php" 
+                      class="fade-in-scroll bg-white p-8 rounded-xl shadow-2xl space-y-6 border border-gray-200">
+                    
+                    <!-- Customer Information -->
+                    <div>
+                        <label for="customer_name" class="block text-sm font-medium text-gray-700 mb-1">Full Name</label>
+                        <input type="text" id="customer_name" name="customer_name" required
+                               class="w-full p-3 border border-gray-300 rounded-lg focus:ring-orange-500 focus:border-orange-500 transition duration-300"
+                               placeholder="e.g., your name">
+                    </div>
+                    
+                    <div>
+                        <label for="delivery_address" class="block text-sm font-medium text-gray-700 mb-1">Delivery Address</label>
+                        <textarea id="delivery_address" name="delivery_address" rows="3" required
+                                  class="w-full p-3 border border-gray-300 rounded-lg focus:ring-orange-500 focus:border-orange-500 transition duration-300"
+                                  placeholder="chandigarh 012, City, ZIP"></textarea>
+                    </div>
+
+                    <!-- Order Details -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label for="item_name" class="block text-sm font-medium text-gray-700 mb-1">Select Item</label>
+                            <select id="item_name" name="item_name" required
+                                    class="w-full p-3 border border-gray-300 rounded-lg bg-white focus:ring-orange-500 focus:border-orange-500 transition duration-300">
+                                <option value="" disabled selected>Choose your dish</option>
+                                <option value="Classic Burger">Classic Burger (52.99)</option>
+                                <option value="Margherita Perfection">Margherita Perfection (115.50)</option>
+                                <option value="Spicy Chicken Tacos">Spicy Chicken Tacos (510.00)</option>
+                                <option value="Vegan Falafel Wrap">Vegan Falafel Wrap (484.50)</option>
+                            </select>
+                        </div>
+                        
+                        <div>
+                            <label for="quantity" class="block text-sm font-medium text-gray-700 mb-1">Quantity</label>
+                            <input type="number" id="quantity" name="quantity" min="1" max="10" value="1" required
+                                   class="w-full p-3 border border-gray-300 rounded-lg focus:ring-orange-500 focus:border-orange-500 transition duration-300">
+                        </div>
+                    </div>
+                    
+                    <!-- Submit Button -->
+                    <button type="submit" 
+                            class="w-full bg-orange-600 text-white text-xl font-bold py-3 rounded-xl shadow-lg hover:bg-orange-700 transform hover:scale-[1.01] transition duration-300">
+                        Confirm & Place Order
+                    </button>
+                </form>
+            </div>
+        </section>
+        
+        <!-- 4. About Section -->
+        <section id="about" class="py-16 sm:py-24">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8 text-center max-w-3xl">
+                <h2 class="fade-in-scroll text-4xl font-bold text-center mb-6 text-gray-900">Our Promise</h2>
+                <p class="fade-in-scroll text-lg text-gray-600 mb-8 leading-relaxed">
+                    At ZestyEats, we believe in using only the freshest, locally sourced ingredients to craft meals you'll love. Our commitment to speed and quality ensures your food is always delivered piping hot and exactly as ordered. From our kitchen to your table, experience the difference!
+                </p>
+                <div class="fade-in-scroll space-x-4">
+                     <span class="text-3xl text-orange-600" role="img" aria-label="Chef Hat">👨‍🍳</span>
+                     <span class="text-3xl text-orange-600" role="img" aria-label="Delivery Truck">🚚</span>
+                     <span class="text-3xl text-orange-600" role="img" aria-label="Heart">❤️</span>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-10">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <p class="text-sm">&copy; 2023 ZestyEats. All rights reserved. | <a href="#" class="hover:text-orange-500">Privacy Policy</a></p>
+        </div>
+    </footer>
+
+    <!-- JavaScript for Animations and Mobile Menu -->
+    <script>
+        // 1. Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // 2. Scroll-Based Fade-In Animation
+        const elementsToAnimate = document.querySelectorAll('.fade-in-scroll');
+
+        const observer = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                // If the element is visible
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('scrolled-in');
+                    // Stop observing once it has animated
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, {
+            // Options: Start the animation when 10% of the element is visible
+            threshold: 0.1
+        });
+
+        // Apply the observer to all elements
+        elementsToAnimate.forEach(el => {
+            observer.observe(el);
+        });
+        
+        // 3. Simple Form Confirmation (since we cannot use alert/confirm)
+        const orderForm = document.getElementById('order-form');
+        orderForm.addEventListener('submit', (e) => {
+            // Prevent the default form submission to show a temporary confirmation message
+            // and then let the PHP handler take over (comment out for actual PHP testing)
+            // e.preventDefault(); 
+            
+            // In a production environment, you would use fetch API here for AJAX submission.
+            // Since we are using traditional form submission to PHP, we let the form action run.
+
+            console.log("Form submission initiated. PHP script will handle data.");
+        });
+    </script>
+</body>
+</html>
